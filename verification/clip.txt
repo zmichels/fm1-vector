@@ -1,0 +1,15 @@
+8 bars, 32 beats, channel 1, 548 control changes. No notes, program changes or tempo events.
+CC ranges [(40, 88), (36, 92), (38, 90), (58, 100)]
+Mirrored velocities and size verified. Start and finish at rest, Size 100%.
+  ok rx == 0
+  ok ry == 0
+  ok drift == 0
+  ok size == 100
+  ok midi == 50
+  ok notes == 1
+  ok output == 1
+  ok auto == 1
+  ok trs == 0
+  ok midi_out == 0
+  ok notes == 0
+host: 18015 ms simulated, 377 blits, render 0.1% of real time (host CPU)

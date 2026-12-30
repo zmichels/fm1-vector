@@ -1,0 +1,28 @@
+panel.txt 98 checks host: 7752 ms simulated, 163 blits, render 0.1% of real time (host CPU)
+motion.txt 27 checks host: 11189 ms simulated, 235 blits, render 0.1% of real time (host CPU)
+midi.txt 149 checks host: 5169 ms simulated, 109 blits, render 0.1% of real time (host CPU)
+axes.txt 104 checks host: 7132 ms simulated, 150 blits, render 0.1% of real time (host CPU)
+cc.txt 51 checks host: 5622 ms simulated, 119 blits, render 0.1% of real time (host CPU)
+K4 at 50% of unity, measured stereo amplitude 0.4999 / 0.5000.
+CC19 at 50% of unity, measured stereo amplitude 0.4997 / 0.5002.
+cc-sweep.txt 516 checks host: 4824 ms simulated, 102 blits, render 0.1% of real time (host CPU)
+bank.txt 338 checks host: 15559 ms simulated, 326 blits, render 0.1% of real time (host CPU)
+48 slots stereo. Lowest channel RMS 1726.2 / 32768. Highest peak 7901 / 32768 (-12.36 dBFS).
+flood.txt 12 checks host: 5090 ms simulated, 108 blits, render 0.1% of real time (host CPU)
+Bank passed: 48 drawings, 24 bytes each, 1152 bytes total.
+Tesseract passed: stereo perspective, inner/outer exchange, ZW and continuous sweep.
+Geometry passed: 10/3 star, pentagram 5/2, square, X/Y orientation.
+All five modes passed, four rates, block invariance and bounded output (peak 0.7603).
+Ratio passed: stationary 2:3, midpoint and 3:4, two-second sweep, held Spin +/-90 degrees in one second.
+Spin passed: five modes, +/- 0.5 to 6 turns, direction, detune and pitch tracking.
+Note glide A2/E3/A3/A2 at 44100.00 Hz: maximum XY error 0.000197.
+Note glide A2/E3/A3/A2 at 44117.65 Hz: maximum XY error 0.000202.
+Note glide A2/E3/A3/A2 at 48000.00 Hz: maximum XY error 0.000171.
+Orbit passed: fourfold symmetry at all three windings.
+Contour passed: 13 s C5 + 2 s A3 against static star, manual morph and smooth Auto.
+FM-1 host path passed, including full-scale Q23 L/R frame order and mute.
+Axes passed on 48 drawings. Quarter turns, depth, parking, pitch, size, block invariance and full-size peak 0.8947.
+All 9 wire paths closed, all edges covered, minimal retracing.
+Morph loop passed at 44100.000 Hz (manual, wrap, pause, minimum, 8 s).
+Morph loop passed at 48000.000 Hz (manual, wrap, pause, minimum, 8 s).
+Morph loop passed at 44117.648 Hz (manual, wrap, pause, minimum, 8 s).

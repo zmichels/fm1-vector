@@ -1,0 +1,125 @@
+# MIDI bytes are hex. Set up the animation before the first note.
+wait 650
+master 4096
+tap HOME
+midi TRS B0 10 50
+midi USB BF 11 28
+midi TRS BF 12 48
+midi USB B0 13 5A
+midi TRS B0 0F 7F
+midi USB BF 14 00
+wait 60
+expect page 0
+expect rx 50
+expect ry -100
+expect drift 10
+expect size 90
+expect phase 24
+expect tilt -25
+expect auto 1
+expect play 0
+expect external 0
+expect trs 0
+expect usb 0
+
+# Controller lanes still target XYZ on GLO. CC alone cannot open a gate.
+tap PLAY
+press GLO
+wait 40
+tap PLAY
+release GLO
+midi USB B4 10 60
+midi TRS B5 13 64
+wait 70
+expect page 2
+expect gate 1
+expect output 0
+expect rx 250
+expect size 100
+expect root 45
+expect scale 0
+tap HOME
+key 19 down 100
+wait 60
+midi USB 91 3C 50
+midi TRS BF 11 30
+midi TRS 9F 40 65
+midi USB B1 12 50
+wait 150
+expect page 3
+expect notes 1
+expect external 2
+expect midi 64
+expect output 1
+expect auto 1
+expect ry -50
+expect drift 50
+shot cc.png
+midi TRS 8F 40 00
+midi USB B1 10 41
+wait 50
+expect rx 1
+expect midi 60
+midi USB 91 3C 00
+midi TRS BF 11 3F
+wait 50
+expect ry -1
+expect midi 50
+expect trs 1
+expect usb 1
+expect output 1
+key 19 up
+wait 60
+expect output 0
+
+# Relative knob edits start at the latest CC. Absolute automation can retake it.
+spin K1 1
+spin K4 -2
+expect rx 2
+expect size 96
+tap EDIT
+spin ALGO 1
+tap REC
+tapkey 0
+midi TRS B3 10 40
+midi USB BE 13 7F
+wait 150
+expect page 1
+expect rx 0
+expect size 120
+expect motion 1
+tapkey 12
+tap REC
+midi TRS BB 12 00
+midi USB B2 13 32
+wait 170
+expect drift -2000
+expect size 50
+expect turns 500
+expect motion 2
+
+# A stationary cube lets us measure both audio channels under a held note.
+spin PRESET -1
+midi TRS 90 32 64
+midi USB B0 13 64
+wait 400
+expect slot 7
+expect output 1
+wav cc-full.wav
+wait 900
+wavstop
+midi TRS B0 13 32
+wait 400
+wav cc-half.wav
+wait 900
+wavstop
+midi USB B0 13 00
+wait 500
+peakreset
+wait 110
+expect output 1
+expect peak_db_max -100
+midi TRS 80 32 00
+wait 60
+expect output 0
+expect midi_out 0

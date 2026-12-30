@@ -1,0 +1,36 @@
+
+── FM-1_974400 ─────────────────────────────────────────────────
+SHA-256 6e2615e8a110555b4e83b0a62f06586a23262d18fc195149fa9c38fa8b0c07ff
+
+[ok]   Identity
+  It reports FM-1_974400.
+
+[ok]   Chip key
+  Enciphered for the FM-1's chip key (0x980F); app.bin is 581564 bytes and its checksums pass.
+
+[ok]   Flash chips
+  Its code checks for both FM-1 flash chips, so it saves on FM-1s with the newer one too.
+
+[ok]   Saved data
+  It declares VM 0x93000–0xE8FFF, BTIF 0xE9000–0xE9FFF, USR 0xEA000–0xFBFFF, all whole sectors clear of the image and 0xFC000 onwards.
+
+[ok]   Installing it
+  It brings Felucca's update loader. V15, V16 and M-VAVE's open firmware install any package.
+
+[ok]   Installing it
+  Firmwares with Felucca's original update check (Felucca, AMB-1, DUB-1 and others) will install it.
+
+[note] Switching away
+  Once installed, it installs other firmwares with Felucca's fixed update check.
+
+[ok]   Switching away
+  With V15's bootloader, it installs V15 and V16 directly.
+
+[ok]   Switching away
+  With m-bootloader, it installs V15 and V16 directly.
+
+[ok]   Recovery
+  Its image ends at or before 0x92FFF, so the FM-1 Transporter can put it back on an FM-1 that doesn't start.
+
+── Verdict ─────────────────────────────────────────────────────
+Ready.

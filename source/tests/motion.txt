@@ -1,0 +1,59 @@
+wait 600
+master 4096
+tap PLAY
+expect page 3
+tap HOME
+expect page 0
+tap REC
+expect auto 0
+expect motion 1
+tap LFO
+expect auto 0
+spin K4 50
+wait 375
+tapkey 0
+tap REC
+expect motion 2
+tapkey 24
+expect midi 55
+expect motion 2
+spin ALGO 1
+wait 200
+expect turns 500
+expect locked 1
+expect motion 2
+shot loop.png
+tap SEQ
+expect motion 3
+tap SEQ
+expect motion 2
+spin K4 -1
+wait 40
+expect motion 3
+tap SEQ
+expect motion 2
+tap LFO
+expect auto 1
+expect motion 3
+tap REC
+expect auto 0
+expect motion 1
+wait 8050
+expect motion 2
+expect time10 80
+tap REC
+tap REC
+wait 280
+expect motion 2
+expect time10 3
+spin PRESET -1
+wait 100
+expect slot 7
+expect motion 0
+tap SEQ
+expect motion 0
+tap PLAY
+wait 100
+peakreset
+wait 100
+expect peak_db_max -100

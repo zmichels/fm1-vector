@@ -1,0 +1,26 @@
+wait 650
+spin PRESET 10
+tap HOME
+spin K2 15
+press SEL
+spin K2 1
+release SEL
+spin K4 -5
+tapkey 24
+where
+expect slot 18
+expect page 0
+expect phase 34
+expect tilt 75
+expect depth 9000
+expect midi 55
+tap HOME
+spin K3 9
+expect drift 50
+expect page 3
+spin K1 10
+spin K2 -12
+expect rx 65
+expect ry -100
+wait 250
+shot pyramid.png

@@ -1,0 +1,215 @@
+wait 650
+expect play 0
+expect slot 8
+expect mode 4
+expect page 3
+expect order 3300
+expect phase 24
+expect tilt -25
+expect drift 50
+expect midi 50
+expect root 45
+expect auto 1
+expect seconds 16
+expect saved 0
+listen
+where
+shot startup.png
+master 4096
+wav muted.wav
+wait 220
+wavstop
+tap PLAY
+expect play 1
+wav first.wav
+wait 1650
+where
+shot live.png
+wavstop
+# Split. Last high white wins and release falls back to other held notes.
+key 14 down 100 95
+wait 80
+expect midi 45
+key 26 down 96
+wait 80
+expect midi 57
+expect auto 1
+key 26 up
+wait 80
+expect midi 45
+key 14 up
+tapkey 19
+expect midi 50
+expect auto 1
+tapkey 0
+expect depth 0
+expect auto 0
+key 12 down 110
+wait 60
+expect depth 10000
+key 0 down 110
+wait 60
+expect depth 5000
+key 0 up
+wait 60
+expect depth 10000
+key 12 up
+wait 60
+expect depth 10000
+tap ENV
+key 0 down 108
+wait 80
+expect depth 0
+key 0 up
+wait 80
+expect depth 10000
+tapkey 10
+wait 160
+expect drift 0
+expect turns -500
+expect locked 1
+tap FX
+expect turns 500
+spin ALGO 2
+wait 80
+expect turns 2000
+tapkey 13
+expect turns 0
+# Fine turns shouldn't invoke SEL snap.
+tap HOME
+expect page 0
+press SEL
+spin K3 1
+release SEL
+wait 80
+expect drift 5
+spin K1 -2
+spin K2 3
+wait 100
+expect phase 18
+expect tilt -16
+tap EDIT
+expect page 1
+spin K2 6
+spin K3 -5
+wait 100
+expect roll 18
+expect drift 0
+expect turns -250
+tap SEL
+expect turns 0
+where
+shot wire.png
+tap GLO
+spin K1 -2
+spin K2 2
+spin K3 10
+spin K4 1
+wait 80
+expect root 43
+expect midi 48
+expect cents 2
+expect seconds 26
+expect scale 1
+where
+shot glo.png
+tap SAVE
+expect saved 1
+spin PRESET -8
+wait 80
+expect page 3
+tap HOME
+expect page 0
+expect slot 49
+expect tilt -16
+expect roll 18
+expect root 43
+expect depth 10000
+expect auto 0
+where
+spin PRESET 8
+wait 80
+expect slot 8
+expect page 3
+expect auto 0
+expect phase 24
+expect tilt 20
+expect depth 0
+expect drift 0
+expect midi 48
+expect scale 1
+# Notes and Morph layouts.
+tap ARP
+expect layout 1
+tap GLO
+spin K4 10
+wait 60
+expect touch 20
+key 2 down 112 85
+wait 480
+expect midi 43
+expect pressure 108
+tap ARP
+expect layout 2
+expect pressure 0
+key 2 up
+tapkey 26
+expect depth 0
+tap ENV
+tapkey 26
+expect depth 10000
+tapkey 1
+expect turns -4000
+tap ARP
+expect layout 0
+# Pairs, phase, and polygon controls.
+spin PRESET -4
+wait 110
+expect slot 4
+expect mode 1
+expect turns 2000
+expect a 53
+expect b 87
+spin K1 3
+spin K2 8
+wait 90
+expect phase 15
+expect teeth 16
+tap EDIT
+spin K1 1
+spin K2 1
+wait 90
+expect a 67
+expect b 88
+where
+shot duet.png
+spin PRESET -3
+wait 80
+expect mode 0
+expect order 750
+expect hold 1
+tap LFO
+expect hold 0
+spin K1 1
+wait 50
+expect order 900
+tap EDIT
+spin K1 1
+spin K2 2
+wait 80
+expect snap 2
+expect loops 3
+tap HOME
+spin K1 1
+wait 70
+expect order 1000
+shot star.png
+spin SELECT -1
+wait 80
+expect mode 4
+expect order 900
+expect phase 32
+expect tilt 27
+tap PLAY
+wait 120
+expect play 0

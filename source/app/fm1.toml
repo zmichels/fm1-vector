@@ -1,0 +1,14 @@
+name = "VECTOR"
+# Private hardware trial. Prefix is not registered for distribution.
+id_prefix = "FM-1_9744"
+usb_manufacturer = "RHEO"
+usb_product = "Vector FM-1"
+o2 = ["beam.c", "vector.c", "motion.c", "bank.c"]
+ble = false
+usb_audio_in = true
+usb_audio_out = false
+usb_serial = true
+audio_aside = true
+stack_check = true
+ir_pass = "identity_ir.py"
+tagline = "Stereo XY geometry, 48 drawings and MIDI control of XYZ and Size"

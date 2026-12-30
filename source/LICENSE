@@ -1,0 +1,12 @@
+SPDX-License-Identifier: MPL-2.0
+
+The original application files in app/, tests in tests/, choreography.py and
+build-device.sh in this source directory are offered under the Mozilla
+Public License, version 2.0. The files are preserved as built, so this
+notice accompanies them here. See licenses/LICENSE for the license text.
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+Third-party components retain their own terms. See licenses/ and ../COMPONENTS.md.

@@ -1,0 +1,319 @@
+# VECTOR MIDI. The simulator's MIDI messages are hexadecimal. Values in expect
+# are decimal. Test the actual audio peak as well as the displayed pitch.
+wait 650
+master 4096
+expect play 0
+expect gate 0
+expect output 0
+expect midi 50
+expect trs 0
+expect usb 0
+expect external 0
+expect notes 0
+
+# Listen even at STOP. Ignore clock, MIDI transport, pressure, program,
+# pitch bend and arbitrary CC. Don't let them arm output or change a preset.
+midi TRS 91 3C 40
+midi TRS F8 00 00
+midi USB FA 00 00
+midi TRS C1 16 00
+midi USB D1 40 00
+midi TRS E1 00 7F
+midi USB B1 4A 7F
+wait 50
+expect trs 1
+expect usb 0
+expect slot 8
+expect auto 1
+expect root 45
+expect midi 60
+expect external 1
+expect notes 0
+expect play 0
+expect output 0
+peakreset
+wait 100
+expect peak_db_max -100
+midi TRS 91 3C 00
+wait 20
+expect external 0
+expect trs 1
+expect midi 60
+
+# Continuous mode sustains the last pitch. Channel 16 works too.
+tap PLAY
+expect play 1
+expect output 1
+peakreset
+wait 110
+expect peak_db_min -40
+listen
+midi TRS 9F 40 01
+wait 110
+expect midi_in_from 0
+expect trs 2
+expect midi 64
+expect external 1
+expect output 1
+expect auto 1
+expect drift 50
+expect root 45
+where
+shot trs.png
+
+# Hold TRS E4, USB C4, then a local note. Drop the most recent source
+# and verify fallback in both directions. Ignore a stray off from a different
+# channel or a different input port.
+midi USB 90 3C 50
+wait 20
+expect midi_in_from 1
+expect usb 1
+expect midi 60
+expect external 2
+key 19 down 100
+wait 80
+expect notes 1
+expect external 2
+expect midi 50
+midi TRS 80 3C 00
+midi USB 81 3C 00
+wait 30
+expect external 2
+expect midi 50
+key 19 up
+wait 80
+expect notes 0
+expect midi 60
+midi USB 80 3C 20
+wait 30
+expect midi 64
+expect external 1
+key 14 down 100
+wait 80
+expect notes 1
+expect midi 45
+midi TRS 9F 40 7F
+wait 25
+expect trs 3
+expect external 1
+expect midi 64
+midi TRS 8F 40 00
+wait 25
+expect midi 45
+expect external 0
+key 14 up
+wait 80
+expect notes 0
+expect midi 45
+expect output 1
+
+# Identical input notes are independent across ports and channels.
+# All Notes Off clears only the addressed port and channel.
+midi TRS 90 3E 60
+midi TRS 91 3E 60
+midi USB 90 3E 60
+midi TRS 90 41 60
+wait 25
+expect trs 6
+expect usb 2
+expect external 4
+expect midi 65
+midi TRS B0 7B 00
+wait 20
+expect external 2
+expect midi 62
+midi USB B0 7B 00
+wait 20
+expect external 1
+midi TRS 81 3E 45
+wait 30
+expect external 0
+expect output 1
+expect midi 62
+expect auto 1
+expect root 45
+expect scale 0
+
+# Fold the outer octaves by pitch class. Keep raw note identity so that
+# releasing MIDI note 0 cannot release MIDI note 24, or vice versa.
+midi TRS 90 00 50
+wait 25
+expect midi 24
+midi TRS 90 18 60
+midi TRS 90 7F 70
+wait 25
+expect external 3
+expect midi 79
+midi TRS 80 00 00
+wait 25
+expect midi 79
+expect external 2
+midi TRS 90 7F 00
+wait 25
+expect external 1
+expect midi 24
+midi TRS 80 18 00
+midi USB 94 54 60
+wait 25
+expect midi 84
+midi USB 94 55 60
+wait 25
+expect midi 73
+midi USB 84 55 00
+wait 25
+expect midi 84
+midi USB 84 54 00
+wait 25
+expect external 0
+expect root 45
+expect auto 1
+
+# A controller can play a melody during gesture recording and replay.
+tap HOME
+expect page 0
+spin ALGO 1
+wait 90
+expect turns 500
+expect locked 1
+tap REC
+expect motion 1
+spin K4 18
+midi TRS 93 32 50
+wait 140
+expect midi 50
+expect motion 1
+expect turns 500
+spin K4 10
+wait 165
+tap REC
+expect motion 2
+midi USB 9B 39 55
+wait 110
+expect midi 57
+expect external 2
+expect motion 2
+expect turns 500
+expect locked 1
+midi USB 9B 39 00
+wait 55
+expect midi 50
+midi TRS 83 32 00
+wait 60
+expect external 0
+expect root 45
+expect motion 2
+expect output 1
+
+# Changing gating must leave the PLAY state alone. The key gate controls
+# pitch notes, not a left-hand Morph pad or a black Spin key.
+press GLO
+wait 40
+tap PLAY
+release GLO
+wait 100
+expect gate 1
+expect play 1
+expect output 0
+tap HOME
+expect page 3
+peakreset
+key 0 down 100
+wait 90
+expect notes 0
+expect output 0
+key 0 up
+key 13 down 100
+wait 90
+expect output 0
+expect peak_db_max -100
+key 13 up
+wait 60
+midi TRS 90 34 60
+wait 100
+expect midi 52
+expect output 1
+expect peak_db_min -40
+key 26 down 100
+wait 70
+expect midi 57
+expect notes 1
+midi TRS 80 34 00
+wait 50
+expect external 0
+expect midi 57
+expect output 1
+key 26 up
+wait 110
+expect notes 0
+expect output 0
+peakreset
+wait 100
+expect peak_db_max -100
+
+# Gated USB Note On and zero-velocity release. The transport stays armed.
+midi USB 9C 3C 60
+wait 90
+expect output 1
+expect peak_db_min -40
+midi USB 9C 3C 00
+wait 90
+expect play 1
+expect output 0
+peakreset
+wait 90
+expect peak_db_max -100
+tap PLAY
+expect play 0
+midi TRS 90 37 60
+wait 60
+expect midi 55
+expect output 0
+expect peak_db_max -100
+midi TRS 80 37 00
+press GLO
+wait 40
+tap PLAY
+release GLO
+wait 70
+expect gate 0
+expect play 0
+expect output 0
+
+# All Sound Off returns to a held note on a different port.
+tap PLAY
+midi USB 96 40 50
+midi TRS 96 3C 50
+wait 60
+expect external 2
+expect midi 60
+midi TRS B6 78 00
+wait 60
+expect play 1
+expect output 1
+expect external 1
+expect midi 64
+midi USB B6 7B 00
+wait 50
+expect external 0
+expect output 1
+
+# All Sound Off on an unrelated channel must leave the active voice alone.
+# On the active channel it silences even a continuous performance.
+midi TRS 96 3C 50
+wait 120
+expect play 1
+expect output 1
+expect external 1
+midi TRS B5 78 00
+wait 35
+expect external 1
+expect output 1
+midi TRS B6 78 00
+wait 100
+expect external 0
+expect play 0
+expect output 0
+peakreset
+wait 120
+expect peak_db_max -100
+expect midi_out 0

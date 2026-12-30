@@ -1,0 +1,8 @@
+  ok    .ram_text: 1149 insns, no calls
+  ok    main stack: 1,188 B at most (static) of 24,320 (configure_beam > vector_init > vector_set > memcpy)
+  ok    interrupt stack: 2,048 B at most (static) of 7,936 (memcpy > sn_push > cv_text)
+  ok    no 64-bit multiply inlined beside a load
+  ok    no soft-double routines (single-precision FPU only)
+  ok    image 115532 B; RAM code .ram_text 3716 B of 32768; RAM .data+.bss 26924 B of 98304; pool 115464 B of 344064
+  ok    register access: felucca-bsp only (device/, include/ and the app clean)
+build    26310EF8  (FM1B_BUILD: the build a crash record names, fm1_remote.py crashes)

@@ -1,0 +1,214 @@
+# The moving Hypercube starts on XYZ. Changes leave the automatic sweep alone.
+wait 650
+master 4096
+expect play 0
+expect page 3
+expect rx 0
+expect ry 0
+expect drift 50
+expect size 100
+expect auto 1
+tap PLAY
+spin K1 1
+spin K2 -9
+spin K3 2
+spin K4 -10
+wait 160
+expect rx 2
+expect ry -50
+expect drift 80
+expect size 80
+expect auto 1
+expect phase 24
+expect tilt -25
+listen
+where
+shot axes.png
+press SEL
+spin K1 -1
+spin K2 1
+spin K3 2
+spin K4 -1
+release SEL
+wait 80
+expect rx 1
+expect ry -49
+expect drift 82
+expect size 79
+expect auto 1
+shot axes-fine.png
+# Either side of an in-between detent, in either direction.
+spin K1 1
+spin K2 1
+spin K3 -1
+expect rx 2
+expect ry -40
+expect drift 80
+press SEL
+spin K1 -3
+spin K2 -1
+spin K3 -1
+release SEL
+spin K1 1
+spin K2 -1
+spin K3 1
+expect rx 0
+expect ry -50
+expect drift 80
+spin K1 25
+spin K2 -24
+spin K3 27
+spin K4 40
+expect rx 1750
+expect ry -2000
+expect drift 2000
+expect size 120
+tap FX
+expect rx -1750
+expect ry 2000
+expect drift -2000
+expect auto 1
+wait 110
+shot axes-fast.png
+spin K1 30
+spin K2 -29
+spin K3 26
+expect rx 15
+expect ry -7
+expect drift 0
+# Notes and page changes preserve the rotation and drawing scale.
+midi TRS 99 3A 60
+wait 55
+expect midi 58
+expect auto 1
+midi TRS 89 3A 00
+tapkey 19
+expect midi 50
+tap EDIT
+expect page 1
+spin K3 13
+expect turns 650
+tap EDIT
+expect page 3
+tap GLO
+expect page 2
+tap HOME
+expect page 3
+tap GLO
+tap GLO
+expect page 3
+expect rx 15
+expect ry -7
+expect size 120
+tap FX
+expect rx -15
+expect ry 7
+expect turns -650
+tap SEL
+expect rx 0
+expect ry 0
+expect drift 0
+expect turns -500
+expect auto 1
+# Z and Drift are two views of the same control. FX and SEL on HOME only
+# address Z and Spin. The original K4 Morph mapping stays available.
+spin K1 14
+spin K2 -19
+spin K3 -10
+tap HOME
+expect page 0
+expect drift -65
+spin K3 2
+expect drift 35
+tap FX
+expect drift -35
+expect turns 500
+expect rx 150
+expect ry -500
+tap SEL
+expect drift 0
+expect rx 150
+expect ry -500
+spin K4 1
+expect auto 0
+tap HOME
+expect page 3
+spin K3 -2
+spin K4 -18
+expect drift -4
+expect size 84
+tap SAVE
+spin PRESET -1
+expect slot 7
+expect page 3
+expect rx 0
+expect ry 0
+expect drift 0
+expect size 100
+spin PRESET -7
+expect slot 49
+expect page 3
+expect rx 150
+expect ry -500
+expect drift -4
+expect size 84
+# Non-wire presets open on HOME, and can access XYZ by tapping HOME.
+spin PRESET 4
+expect slot 4
+expect page 0
+expect size 100
+tap HOME
+expect page 3
+spin K1 -4
+spin K2 4
+tap EDIT
+tap HOME
+expect page 0
+tap GLO
+tap GLO
+expect page 0
+tap HOME
+expect page 3
+expect rx -10
+expect ry 10
+# XY gain is common. Size has no interaction with gesture recording.
+spin PRESET 3
+expect slot 7
+expect page 3
+wait 400
+wav full.wav
+wait 900
+wavstop
+spin K4 -25
+expect size 50
+wait 400
+wav half.wav
+wait 900
+wavstop
+spin K4 -50
+expect size 0
+wait 500
+peakreset
+wait 110
+expect play 1
+expect peak_db_max -100
+spin K4 50
+tap REC
+expect motion 1
+tapkey 0
+spin K1 13
+spin K2 -10
+tapkey 12
+wait 190
+tap REC
+expect motion 2
+spin K4 -20
+spin K3 -8
+wait 350
+expect motion 2
+expect size 60
+expect rx 125
+expect ry -65
+expect drift -40
+where
+shot axes-loop.png
