@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141516">
+<title>VECTOR · Play the FM-1 in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23061014' rx='8'/%3E%3Cpath d='M20 3 36 12 36 28 20 37 4 28 4 12Z M4 12 20 21 36 12M20 21V37' fill='none' stroke='%2385ffc6' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="description" content="Play a rotating hypercube with the right white keys. Use the left keys to morph it and the three axes to turn it.">
+<meta property="og:title" content="Play VECTOR · FM-1 dev 4">
+<meta property="og:description" content="Play a rotating hypercube with the right white keys. Use the left keys to morph it and the three axes to turn it.">
+<meta property="og:image" content="https://raw.githubusercontent.com/zmichels/fm1-vector/main/screen.png">
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" style="stroke-width:1.7;stroke-linejoin:round"><path stroke="#85ffc6" d="M20 2 36 11 36 29 20 38 4 29 4 11Z M4 11 20 20 36 11 M20 20V38"/><path stroke="#78c8ff" d="M20 10 29 15 29 25 20 30 11 25 11 15Z M11 25 20 20 29 25M20 20V10"/></svg>
+<h1>VECTOR</h1><span>FM-1<br>Dev 4</span></div>
+<div class="preset">
+<button id="prev" aria-label="Previous drawing"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+<div><small id="patchId">Drawing 08</small><strong id="patch">Hypercube</strong></div>
+<button id="next" aria-label="Next drawing"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+</div>
+<div class="actions">
+<button id="midi" title="Enable MIDI input" aria-pressed="false">MIDI</button>
+<button id="guide"><svg viewBox="0 0 24 24"><path d="M3 4.5C6 3.8 9 4 12 6v14c-3-2-6-2.2-9-1.5zM21 4.5C18 3.8 15 4 12 6v14c3-2 6-2.2 9-1.5z"/></svg>Guide</button>
+<button id="play" aria-keyshortcuts="Space"><i></i><span id="verb">Play</span><kbd>Space</kbd></button>
+</div>
+</header>
+<div class="layout">
+<section aria-label="FM-1 synthesizer">
+<div class="device">
+<svg id="panel" viewBox="0 0 1000 640" role="group" aria-label="Interactive FM-1 panel"></svg>
+<button id="zoom" title="Enlarge the LCD" aria-label="Enlarge display"><canvas width="240" height="240" id="lcd"></canvas></button>
+</div>
+</section>
+<aside>
+<div class="readout"><strong id="sound">D3</strong><span id="mode">Wire</span><span id="run">Auto</span></div>
+<button id="scope" title="Expand the X/Y trace" aria-label="Expand X/Y trace"><canvas width="900" height="900" id="field"></canvas></button>
+<div class="coach">
+<div class="row" aria-live="polite"><h2 id="page">Home</h2><span id="steps">Split</span></div>
+<p id="hint"></p>
+</div>
+</aside>
+</div>
+<footer>
+<div class="tips"><span><kbd>A–K</kbd><span id="noteTip">Play notes</span></span><span><svg viewBox="0 0 24 24"><path d="M5 20a10 10 0 1 1 14 0M12 13l5-6"/></svg>Drag knobs up or down</span><span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14m5-14v14m5-14v14"/></svg><kbd>Q–I</kbd><span id="morphTip">Morph</span></span></div>
+<span id="status" role="status"></span><button id="labels" aria-pressed="true"><i></i>Panel labels</button>
+</footer>
+<nav class="resources" aria-label="Firmware resources">
+<span>Browser edition · No FM-1 required</span>
+<a href="https://github.com/zmichels/fm1-vector/releases/tag/dev-4" target="_blank" rel="noopener">Get VECTOR dev 4 ↗</a>
+<a href="https://github.com/zmichels/fm1-vector#readme" target="_blank" rel="noopener">Controls ↗</a>
+<a href="https://github.com/zmichels/fm1-vector/blob/main/COMPONENTS.md" target="_blank" rel="noopener">Source &amp; credits ↗</a>
+</nav>
+<div id="warning" role="alert" hidden></div>
+</main>
+<dialog id="help">
+<div class="dialoghead"><h2>Playing VECTOR · Dev 4</h2><button class="close" aria-label="Close guide">×</button></div>
+<h3>Play a drawing</h3>
+<p>Turn down your speakers, then press <b>Play</b> or <kbd>Space</kbd>. Try <kbd>A</kbd>, <kbd>D</kbd>, <kbd>G</kbd>, <kbd>K</kbd>. Each pitch traces the same drawing at a different speed. The bright X/Y view shows the signal before MASTER. Click it to fill the window. Click the small screen for a larger FM-1 display.</p>
+<h3>Move through four dimensions</h3>
+<p>Hypercube opens with a slow turn and a 16-second sweep. Touch a left white key or press <kbd>Q</kbd> through <kbd>I</kbd> to take over the morph. Try holding two for a position between them. <b>LFO</b> restarts the sweep.</p>
+<p>Drag the four knobs vertically. On <b>XYZ</b> the first three rotate the drawing and the fourth scales it. Tap <b>SEL</b> to park the axes. Tap <b>HOME</b> and drag K4 for X–W rotation. Try <b>EDIT</b> and K2 for Z–W. Hold <kbd>C</kbd> while dragging for fine control. Click a knob to advance one step, Shift-click to back up.</p>
+<h3>Find a shape</h3>
+<p>Step through 48 drawings with the top arrows or PRESETS. Recalling 08 gives a still Hypercube. <b>SELECT</b> changes drawing mode. The black keys in Split set spin in turns per drawing. Try ½ or 2. The center key stops spin. <b>ALGORITHM</b> steps through more speeds.</p>
+<h3>Play and record a gesture</h3>
+<p><b>ARP</b> cycles Split, chromatic Notes and full-width Morph. <b>ENV</b> toggles spring return. Press <b>REC</b>, play a morph, then press it again within eight seconds. <b>SEQ</b> pauses or resumes it. <b>SAVE</b> makes a scene in slot 49. The loop is separate. Both last until you reload the page.</p>
+<p>Hold <kbd>Z</kbd> (GLO) and press <kbd>Space</kbd> to switch between a continuous tone and playing only while you hold notes. <b>PLAY</b> always controls the output.</p>
+<h3>Optional MIDI input</h3>
+<p>Select <b>MIDI</b> on a supported browser and allow access to play notes and send CC 16, 17, 18 and 19 for X, Y, Z and Size. Try 64 to stop an axis or 100 for normal size. Select MIDI again to disconnect. This player only listens. No device or installation is required.</p>
+</dialog>
+<dialog id="magnify"><div class="dialoghead"><h2>FM-1 display</h2><button class="close" aria-label="Close display">×</button></div><canvas id="large" width="240" height="240"></canvas></dialog>
+<dialog id="traceView" aria-label="Expanded X/Y trace"><button class="close" aria-label="Close trace">×</button><canvas id="bigger" width="900" height="900"></canvas></dialog>
+<script type="module">
+__PANEL__
+__APP__
+</script>
+<!-- __NOTICES__ -->
+</body></html>

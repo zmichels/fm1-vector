@@ -42,3 +42,21 @@ bash source/tests/run.sh
 The [host log](verification/host-tests.txt) includes extra geometry tests from the development workspace. The included suite exercises all 48 drawings, panel, MIDI, CC sweeps, motion and output levels. With Python and mido installed, run `python3 source/tests/clip.py` after the host build to verify [Return](VECTOR-Return.mid).
 
 The application inputs are preserved exactly as built, including the development comment, USB manufacturer RHEO and placeholder speech URL. Use the repository's top-level firmware.json for the public listing. The generated development manifest in source/ inherits the USB manufacturer's name. The [matching builds](verification/builds.txt) use ID FM-1_974400.
+
+## Browser instrument
+
+[Play online](https://zmichels.github.io/fm1-vector/) or open [docs/index.html](docs/index.html) locally after extracting the repository’s source archive. The [browser source](browser/) compiles the same [C app](source/app/) for the fm1-base simulator. The sound and display run locally. Press Play to start audio.
+
+The build copies the source into a temporary folder and adds a read-only tap to the X/Y samples before the monitor volume. A small status export supplies the names and values on the panel. The app and device image stay untouched. The browser MIDI switch requests input access only when selected, with SysEx disabled. It sends nothing to external devices.
+
+The original browser code and build scripts are covered by [MPL 2.0](LICENSE). The simulator and SVG panel are from the pinned fm1-base revision above. The page embeds Barlow Semi Condensed, the framework notice, the software license, the font license and [Emscripten notices](browser/Emscripten-LICENSE.txt).
+
+To rebuild the standalone page from the repository root, use Git, Python 3, uv, curl and a C compiler. Use Apple Silicon macOS with Command Line Tools or Linux with FriBiDi. The setup downloads the pinned dependencies including Emscripten 7.0.5.
+
+```sh
+bash browser/setup-web.sh "$HOME/.cache/rheo-web/7.0.5"
+source "$HOME/.cache/rheo-web/7.0.5/env.sh"
+python3 browser/build.py
+```
+
+The output is `docs/index.html`. It contains the panel, font and WebAssembly in one file. Serve `docs/` over HTTPS or open the file locally. AudioWorklet availability and MIDI support vary by browser.

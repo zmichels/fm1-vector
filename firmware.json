@@ -8,7 +8,7 @@
   "description": "Change pitch while a drawing keeps its shape. Rotate a hypercube, play a polygon or morph between Lissajous curves. Control three rotation rates and drawing size by hand or MIDI while playing notes. Watch the FM-1 display or use an external X/Y scope.",
   "tags": ["synth", "midi", "experimental"],
   "install": "https://github.com/zmichels/fm1-vector/blob/main/INSTALL.md",
-  "site": "https://github.com/zmichels/fm1-vector",
+  "site": "https://zmichels.github.io/fm1-vector/",
   "source": "https://github.com/zmichels/fm1-vector",
   "screenshot": "screen.png",
   "hardware": {

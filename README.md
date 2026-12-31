@@ -2,6 +2,8 @@
 
 Play a drawing. VECTOR sends X to the left audio channel and Y to the right. Play a different note and the beam traces the same shape at a new speed. Start with a slowly turning hypercube, or choose from 48 drawings and move them by hand or MIDI.
 
+**[Play VECTOR in your browser](https://zmichels.github.io/fm1-vector/)** · No FM-1 required. Lower your volume and press **Play** or **Space**. Try **A S D F G** with Hypercube turning. Click the trace to enlarge it. The optional MIDI button accepts notes and CC 16–19 in browsers that support Web MIDI. Scenes and loops live until you reload.
+
 [Download dev 4](https://github.com/zmichels/fm1-vector/releases/download/dev-4/Vector-dev4-FM1.zip) · [Install and recover](INSTALL.md) · [Eight-bar MIDI clip](VECTOR-Return.mid) · [Build and credits](COMPONENTS.md)
 
 ![VECTOR on the FM-1 simulator showing a rotating hypercube](screen.png)
